@@ -1,0 +1,1229 @@
+{
+	"info": {
+		"_postman_id": "71ccfc62-96d9-4886-958c-449232dfbff1",
+		"name": "EduLinkLanka EndPoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "43272181"
+	},
+	"item": [
+		{
+			"name": "Addmission",
+			"item": [
+				{
+					"name": "Get All Admissions",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/admissions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"admissions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create New Admission",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"senzura\",\r\n  \"email\": \"senzura@example.com\",\r\n  \"phone\": \"0771234567\",\r\n  \"grade\": \"Grade 10\",\r\n  \"message\": \"I would like to apply for Grade 10 admission.\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/admissions",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"admissions"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Admission Status",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"status\": \"Accepted\",\r\n  \"reviewedBy\": \"Principal\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/admissions/68bc750a4f574e24417bc707/status",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"admissions",
+								"68bc750a4f574e24417bc707",
+								"status"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Fees",
+			"item": [
+				{
+					"name": "Get All Fees",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/fees",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"fees"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Fees (with optional search)",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/fees?search=DUE",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"fees"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "DUE"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add New Fee",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"studentId\": \"STU12345\",\r\n  \"student\": \"Jane Doe\",\r\n  \"term\": \"Term 1 - 2025\",\r\n  \"amount\": 15000,\r\n  \"status\": \"DUE\",\r\n  \"date\": \"2025-09-06\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/fees",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"fees"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "New Request",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"studentId\": \"STU12345\",\r\n  \"student\": \"Jane Doe\",\r\n  \"term\": \"Term 1 - 2025\",\r\n  \"amount\": 13000,\r\n  \"status\": \"DUE\",\r\n  \"date\": \"2025-09-06\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/fees/68bc76e8d513cf15c666cafe",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"fees",
+								"68bc76e8d513cf15c666cafe"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Fee",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/fees/68bc76e8d513cf15c666cafe",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"fees",
+								"68bc76e8d513cf15c666cafe"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notification",
+			"item": [
+				{
+					"name": "Get All Notices",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/notices",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"notices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Notices (with optional search)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/notices?search=Molestias",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"notices"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "Molestias"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add New Notice",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"School Closed\",\r\n  \"message\": \"School will remain closed on 10th September due to a public holiday.\",\r\n  \"postedBy\": \"Admin\",\r\n  \"date\": \"2025-09-06\",\r\n        \"__v\": 0\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/notices",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"notices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Notice",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"title\": \"Exam Schedule Updated\",\r\n  \"message\": \"The final exam for Grade 10 is postponed to 15th September.\",\r\n  \"postedBy\": \"Vice Principal\",\r\n  \"date\": \"2025-09-07\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/notices/68bc78bad513cf15c666cb12",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"notices",
+								"68bc78bad513cf15c666cb12"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Notice",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/notices/68bc78bad513cf15c666cb12",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"notices",
+								"68bc78bad513cf15c666cb12"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reports",
+			"item": [
+				{
+					"name": "Generate Students Report - CSV",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/students",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"students"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Students Report - PDF",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/students?format=pdf",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"students"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "pdf"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Teachers Report - CSV",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/teachers",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"teachers"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Teachers Report - PDF",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/teachers?format=pdf",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"teachers"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "pdf"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Fees Report - CSV",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/fees",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"fees"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Fees Report - PDF",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/fees?format=pdf",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"fees"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "pdf"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Results Report - CSV",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/results",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"results"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Results Report - PDF",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/results?format=pdf",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"results"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "pdf"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Notices Report - CSV",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/notices",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"notices"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Notices Report - PDF",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/notices?format=pdf",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"notices"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "pdf"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Timetable Report - CSV",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/timetable",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"timetable"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Generate Timetable Report - PDF",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/reports/timetable?format=pdf",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"reports",
+								"timetable"
+							],
+							"query": [
+								{
+									"key": "format",
+									"value": "pdf"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Results",
+			"item": [
+				{
+					"name": "Get All Results",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/results",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"results"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Results (with optional search)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/results?search=Grade 10\n",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"results"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "Grade 10\n"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add New Result",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"studentId\": \"STU12345\",\r\n  \"student\": \"Jane Doe\",\r\n  \"subject\": \"Mathematics\",\r\n  \"exam\": \"Midterm Exam\",\r\n  \"score\": 85,\r\n  \"grade\": \"A\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/results",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"results"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Result",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"studentId\": \"STU12345\",\r\n  \"student\": \"Jane Doe\",\r\n  \"subject\": \"Mathematics\",\r\n  \"exam\": \"Final Exam\",\r\n  \"score\": 92,\r\n  \"grade\": \"A+\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/results/68b2c5559e168e27c96d409c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"results",
+								"68b2c5559e168e27c96d409c"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Result",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/results/68b2c5559e168e27c96d409c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"results",
+								"68b2c5559e168e27c96d409c"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Timetables",
+			"item": [
+				{
+					"name": "Get All Timetable Entries",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/timetable",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"timetable"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get All Timetable Entries (with optional search)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/timetable?search=Physics",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"timetable"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "Physics"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add New Timetable Entry",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"day\": \"Monday\",\r\n  \"period\": \"1\",\r\n  \"class\": \"Grade 10\",\r\n  \"subject\": \"Mathematics\",\r\n  \"teacher\": \"John Smith\",\r\n  \"room\": \"Room 101\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/timetable",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"timetable"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Timetable Entry",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"day\": \"Monday\",\r\n  \"period\": \"2\",\r\n  \"class\": \"Grade 10\",\r\n  \"subject\": \"Physics\",\r\n  \"teacher\": \"John Smith\",\r\n  \"room\": \"Room 102\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/timetable/68b2c5329e168e27c96d408c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"timetable",
+								"68b2c5329e168e27c96d408c"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Timetable Entry",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:5000/api/timetable/68b2c5329e168e27c96d408c",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"timetable",
+								"68b2c5329e168e27c96d408c"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Register a New User",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Alice Johnson\",\r\n  \"username\": \"alice\",\r\n  \"email\": \"alice@example.com\",\r\n  \"password\": \"Password123\",\r\n  \"mobile\": \"0771234567\",\r\n  \"profileImage\": \"https://example.com/alice.jpg\",\r\n  \"role\": \"Teacher\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5000/api/users/register",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"users",
+								"register"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Step 1 (Get Profile Image)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"alice\"\r\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "http://localhost:5000/api/users/login-step-one",
+								"protocol": "http",
+								"host": [
+									"localhost"
+								],
+								"port": "5000",
+								"path": [
+									"api",
+									"users",
+									"login-step-one"
+								]
+							}
+					},
+					"response": []
+				},
+				{
+					"name": "Login Step 2 (Verify Password & Get Token)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"alice\",\r\n  \"password\": \"Password123\"\r\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "http://localhost:5000/api/users/login-step-two",
+								"protocol": "http",
+								"host": [
+									"localhost"
+								],
+								"port": "5000",
+								"path": [
+									"api",
+									"users",
+									"login-step-two"
+								]
+							}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Own Profile",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhiYzgxNzVkNTEzY2YxNWM2NjZjYjU3Iiwicm9sZSI6IlRlYWNoZXIifSwiaWF0IjoxNzU3MTg0NTA1LCJleHAiOjE3NTcxODgxMDV9.aNLckzFTU7abOoUTGobsgXCGQMLeZJtHVUKqAd_wZAM",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/users/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"users",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Profile",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhiYzgxNzVkNTEzY2YxNWM2NjZjYjU3Iiwicm9sZSI6IlRlYWNoZXIifSwiaWF0IjoxNzU3MTg0NTA1LCJleHAiOjE3NTcxODgxMDV9.aNLckzFTU7abOoUTGobsgXCGQMLeZJtHVUKqAd_wZAM",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Alice J.\",\r\n  \"username\": \"alicej\",\r\n  \"mobile\": \"0777654321\",\r\n  \"profileImage\": \"https://example.com/alice-new.jpg\"\r\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "http://localhost:5000/api/users/profile?x-auth-token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhiYzgxNzVkNTEzY2YxNWM2NjZjYjU3Iiwicm9sZSI6IlRlYWNoZXIifSwiaWF0IjoxNzU3MTg0NTA1LCJleHAiOjE3NTcxODgxMDV9.aNLckzFTU7abOoUTGobsgXCGQMLeZJtHVUKqAd_wZAM",
+								"protocol": "http",
+								"host": [
+									"localhost"
+								],
+								"port": "5000",
+								"path": [
+									"api",
+									"users",
+									"profile"
+								],
+								"query": [
+									{
+										"key": "x-auth-token",
+										"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhiYzgxNzVkNTEzY2YxNWM2NjZjYjU3Iiwicm9sZSI6IlRlYWNoZXIifSwiaWF0IjoxNzU3MTg0NTA1LCJleHAiOjE3NTcxODgxMDV9.aNLckzFTU7abOoUTGobsgXCGQMLeZJtHVUKqAd_wZAM"
+									}
+								]
+							}
+					},
+					"response": []
+				},
+				{
+					"name": "Verify Email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhiYzgxNzVkNTEzY2YxNWM2NjZjYjU3Iiwicm9sZSI6IlRlYWNoZXIifSwiaWF0IjoxNzU3MTg0NTA1LCJleHAiOjE3NTcxODgxMDV9.aNLckzFTU7abOoUTGobsgXCGQMLeZJtHVUKqAd_wZAM",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\": \"alice@example.com\"\r\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "http://localhost:5000/api/users/verify-email",
+								"protocol": "http",
+								"host": [
+									"localhost"
+								],
+								"port": "5000",
+								"path": [
+									"api",
+									"users",
+									"verify-email"
+								]
+							}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Password (via username or email)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhiYzgxNzVkNTEzY2YxNWM2NjZjYjU3Iiwicm9sZSI6IlRlYWNoZXIifSwiaWF0IjoxNzU3MTg0NTA1LCJleHAiOjE3NTcxODgxMDV9.aNLckzFTU7abOoUTGobsgXCGQMLeZJtHVUKqAd_wZAM",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"username\": \"alice\",\r\n  \"newPassword\": \"NewPassword123\"\r\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "http://localhost:5000/api/users/reset-password",
+								"protocol": "http",
+								"host": [
+									"localhost"
+								],
+								"port": "5000",
+								"path": [
+									"api",
+									"users",
+									"reset-password"
+								]
+							}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password (Authenticated)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhiYzgxNzVkNTEzY2YxNWM2NjZjYjU3Iiwicm9sZSI6IlRlYWNoZXIifSwiaWF0IjoxNzU3MTg0NTA1LCJleHAiOjE3NTcxODgxMDV9.aNLckzFTU7abOoUTGobsgXCGQMLeZJtHVUKqAd_wZAM",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"currentPassword\": \"Password123\",\r\n  \"newPassword\": \"NewPassword123\"\r\n}",
+								"options": {
+									"raw": {
+										"language": "json"
+									}
+								}
+							},
+							"url": {
+								"raw": "http://localhost:5000/api/users/change-password",
+								"protocol": "http",
+								"host": [
+									"localhost"
+								],
+								"port": "5000",
+								"path": [
+									"api",
+									"users",
+									"change-password"
+								]
+							}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Account (Authenticated)",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjhiYzgxNzVkNTEzY2YxNWM2NjZjYjU3Iiwicm9sZSI6IlRlYWNoZXIifSwiaWF0IjoxNzU3MTg0NTA1LCJleHAiOjE3NTcxODgxMDV9.aNLckzFTU7abOoUTGobsgXCGQMLeZJtHVUKqAd_wZAM",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5000/api/users/profile",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5000",
+							"path": [
+								"api",
+								"users",
+								"profile"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
