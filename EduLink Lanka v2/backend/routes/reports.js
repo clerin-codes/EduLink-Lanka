@@ -2,7 +2,6 @@
 
 const express = require('express');
 const router = express.Router();
-const csv = require('csv-express');
 const PDFDocument = require('pdfkit');
 const User = require('../models/User');
 const Fee = require('../models/Fee');
@@ -36,6 +35,42 @@ function stringify(value) {
     return JSON.stringify(value);
   }
   return String(value);
+}
+
+// Simple CSV generator to avoid legacy csv-express dependency
+function escapeCsv(value) {
+  if (value === null || value === undefined) return '';
+  const s = String(value);
+  // If value contains quote, comma, or newline, wrap in quotes and escape quotes
+  if (/[",\n\r]/.test(s)) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+
+function sendCsvResponse(res, data, filename) {
+  res.setHeader('Content-Type', 'text/csv');
+  res.setHeader('Content-Disposition', `attachment; filename=${filename}.csv`);
+
+  const columns = pickColumns(data);
+  // If pickColumns returned empty (maybe objects are simple), fall back to full keys union
+  let headers = columns;
+  if (!headers || headers.length === 0) {
+    const allKeys = new Set();
+    data.forEach(d => Object.keys(d).forEach(k => { if (!k.startsWith('_') && k !== '__v' && k !== 'password') allKeys.add(k); }));
+    headers = Array.from(allKeys);
+  }
+
+  // Write header row
+  res.write(headers.map(escapeCsv).join(',') + '\n');
+
+  // Write data rows
+  for (const row of data) {
+    const line = headers.map(h => escapeCsv(stringify(row[h]))).join(',');
+    res.write(line + '\n');
+  }
+
+  res.end();
 }
 
 // Generate a PDF result slip for a single student
@@ -394,10 +429,8 @@ router.get('/:type', async (req, res) => {
 
       doc.end();
     } else {
-      // CSV
-      res.setHeader('Content-Type', 'text/csv');
-      res.setHeader('Content-Disposition', `attachment; filename=${filename}.csv`);
-      res.csv(data, true);
+      // CSV - use sendCsvResponse helper (avoids csv-express)
+      sendCsvResponse(res, data, filename);
     }
   } catch (err) {
     console.error(err);
